@@ -4,7 +4,7 @@ Une carte de contact à montrer sur écran ou à imprimer, avec un QR code qui a
 
 [English below](#pocket-card-english)
 
-**Site : https://cartedepoche.fr** · **l'app : https://cartedepoche.fr/app** (aussi https://carte-de-poche.vercel.app)
+**Site : https://www.cartedepoche.fr** · **l'app : https://www.cartedepoche.fr/app**
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/greggstyle/carte-de-poche)
 
@@ -35,7 +35,7 @@ Une carte de contact à montrer sur écran ou à imprimer, avec un QR code qui a
 
 ## Pour une entreprise
 
-1. Ouvre https://cartedepoche.fr/app, remplis société, site web, adresse, choisis la couleur.
+1. Ouvre https://www.cartedepoche.fr/app, remplis société, site web, adresse, choisis la couleur.
 2. Section « Partager » : copie le lien de pré-remplissage.
 3. Envoie-le à l'équipe. Chacun ouvre le lien, tape son nom, charge le logo (fichier PNG ou SVG), clique « Mon écran », télécharge.
 
@@ -44,7 +44,7 @@ Paramètres d'URL acceptés : `name`, `role`, `company`, `phrase`, `phone`, `ema
 Exemple :
 
 ```
-https://cartedepoche.fr/app?company=Acme&web=acme.re&address=12+rue+Exemple&color=1b3a5c&lang=fr
+https://www.cartedepoche.fr/app?company=Acme&web=acme.re&address=12+rue+Exemple&color=1b3a5c&lang=fr
 ```
 
 Le logo ne passe jamais par l'URL : il est chargé à la main par chaque personne et reste dans son navigateur.
@@ -97,7 +97,7 @@ Sources : fiches techniques Apple (support.apple.com/fr-fr/specs, apple.com/ipho
 
 ## Tarif et paiement
 
-Sur https://cartedepoche.fr, l'aperçu, les réglages et le QR sont gratuits. **Un paiement débloque 24 h de téléchargements** (PNG, PDF imprimeur, partage) : **1,99 € TTC pendant le prix de lancement (4,99 € barré), puis 4,99 € TTC**. Pas de compte : après paiement, un jeton signé valable 24 h est gardé dans le navigateur. Le paiement passe par Stripe Checkout ; aucune donnée de la carte n'est envoyée aux fonctions serveur (elles ne reçoivent que la langue et l'accord aux CGV).
+Sur https://www.cartedepoche.fr, l'aperçu, les réglages et le QR sont gratuits. **Un paiement débloque 24 h de téléchargements** (PNG, PDF imprimeur, partage) : **4,99 € TTC, une seule fois** (l'offre de lancement à 1,99 € est terminée). Pas de compte : après paiement, un jeton signé valable 24 h est gardé dans le navigateur. Le paiement passe par Stripe Checkout ; aucune donnée de la carte n'est envoyée aux fonctions serveur (elles ne reçoivent que la langue et l'accord aux CGV).
 
 Comment c'est fait, sans build ni dépendance :
 
@@ -175,7 +175,7 @@ Le site (accueil, textes, images) peut être amélioré par d'autres personnes ;
 
 A contact card to show on screen or print, with a QR code that really adds you to the phone's address book. Free preview and settings, open source, no account: everything runs in your browser. Downloading the file is paid on the official site (see [Pricing and payment](#pricing-and-payment)).
 
-**Site: https://cartedepoche.fr** · **the app: https://cartedepoche.fr/app** (also https://carte-de-poche.vercel.app)
+**Site: https://www.cartedepoche.fr** · **the app: https://www.cartedepoche.fr/app?lang=en**
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/greggstyle/carte-de-poche)
 
@@ -194,7 +194,7 @@ A contact card to show on screen or print, with a QR code that really adds you t
 
 ## For a company
 
-1. Open https://cartedepoche.fr/app, fill in company, website, address, pick the colour.
+1. Open https://www.cartedepoche.fr/app?lang=en, fill in company, website, address, pick the colour.
 2. "Share" section: copy the pre-fill link.
 3. Send it to the team. Everyone opens the link, types their name, loads the logo (PNG or SVG), taps "My screen", downloads.
 
@@ -204,7 +204,7 @@ The logo never travels through the URL: each person loads it by hand and it stay
 
 ## Pricing and payment
 
-On https://cartedepoche.fr, the preview, the settings and the QR are free. **One payment unlocks 24 h of downloads** (PNG, print PDF, sharing): **€1.99 incl. tax during the launch price (€4.99 struck through), then €4.99 incl. tax**. No account: after payment a signed 24 h token is kept in the browser. Payment goes through Stripe Checkout; no card content is sent to the server functions (they only receive the language and the agreement to the terms of sale).
+On https://www.cartedepoche.fr, the preview, the settings and the QR are free. **One payment unlocks 24 h of downloads** (PNG, print PDF, sharing): **€4.99 incl. tax, paid once** (the €1.99 launch offer has ended). No account: after payment a signed 24 h token is kept in the browser. Payment goes through Stripe Checkout; no card content is sent to the server functions (they only receive the language and the agreement to the terms of sale).
 
 How it works, with no build and no dependency: `api/pricing.js`, `api/checkout.js`, `api/unlock.js`, `api/verify.js`, `api/webhook.js` and `lib/` (HMAC token, price choice, confirmation email), tested with `node --test test/*.test.js`. After a payment, Stripe sends its receipt and the webhook sends, via Resend, the contract confirmation email (service, price, access end time, agreement to immediate access and loss of the withdrawal right, terms link, seller identity). Extra variables: `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`, `MAIL_FROM`, `MAIL_REPLY_TO`. Try it without Stripe or Resend: `node test/devserver.js 8790`.
 

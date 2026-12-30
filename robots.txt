@@ -1,0 +1,6 @@
+# Carte de poche : tout le site est ouvert, aux moteurs de recherche comme aux assistants IA.
+# Ne ferme pas /api/pricing : la page d'accueil y lit le prix qu'elle affiche.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.cartedepoche.fr/sitemap.xml

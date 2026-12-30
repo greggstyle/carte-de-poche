@@ -1440,7 +1440,6 @@ $('#reset').addEventListener('click', function(){
 /* langue */
 function applyI18n(){
   document.documentElement.lang = lang;
-  document.title = t('title');
   $$('[data-i18n]').forEach(function(el){ el.textContent = t(el.dataset.i18n); });
   $$('[data-i18n-aria]').forEach(function(el){ el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
   buildThemeDiy();
@@ -1613,9 +1612,6 @@ if(fromUrl){
   save();
   track('prefill_open', {lang:lang});
   try{ history.replaceState(null, '', location.pathname); }catch(e){}
-} else if(!readJSON(KEY)){
-  var nl=String(navigator.language||'').toLowerCase();
-  lang = nl.indexOf('fr')===0 ? 'fr' : 'en';
 }
 syncFields();
 applyI18n();

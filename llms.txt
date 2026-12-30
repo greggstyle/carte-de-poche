@@ -1,0 +1,40 @@
+# Carte de poche
+
+> Carte de poche est un outil en ligne pour créer sa carte de visite avec QR code. Le QR code contient une vraie fiche contact (vCard) : la personne qui le scanne avec l'appareil photo de son téléphone ajoute le nom, le numéro, le mail et le site à ses contacts, sans application. La carte se fabrique dans le navigateur, sans compte. L'aperçu et les réglages sont gratuits ; le téléchargement coûte 4,99 € TTC, en un seul paiement, pour 24 h de téléchargements.
+
+Ce que fait l'outil :
+
+- Une carte à la taille du téléphone : bouton « Mon écran » ou plus de 40 modèles (iPhone, Pixel, Galaxy, Fairphone), plus les formats story et carré pour les réseaux.
+- Un mode fond d'écran : la carte laisse la place de l'heure en haut et des boutons en bas de l'écran verrouillé.
+- Un PDF pour l'imprimeur : 300 dpi, carte verticale 55 × 85 mm ou A6, 3 mm de fond perdu, traits de coupe, recto-verso possible, couleurs RVB.
+- Le style : 16 thèmes par famille de métiers, 10 paires de polices, 7 tailles de texte, photo, logo, image de fond, dos de la carte, jusqu'à 3 lignes en plus.
+- Un lien pré-rempli pour une équipe : la couleur, la société et le site sont réglés une fois, chaque collègue ajoute son nom.
+- Une interface en français et en anglais dans l'application.
+
+Prix et paiement :
+
+- Gratuit : créer, régler et prévisualiser la carte.
+- Payant : télécharger l'image PNG et le PDF imprimeur, partager la carte. 4,99 € TTC, en un seul paiement sur la page sécurisée de Stripe. Pas d'abonnement, pas de compte.
+- Le paiement ouvre 24 h de téléchargements, autant de fois que voulu, sur l'appareil où il a été fait.
+- Le prix en vigueur se lit aussi par programme, en JSON : https://www.cartedepoche.fr/api/pricing
+
+Ce que l'outil ne fait pas :
+
+- Le QR code est statique : il contient les coordonnées elles-mêmes. Il ne dépend d'aucun serveur et n'expire pas, mais il ne se modifie pas après impression. Pour changer une information, il faut refaire la carte.
+- Pas de statistiques de scan, pas de carte NFC, pas d'ajout à Apple Wallet ou Google Wallet, pas de page de profil hébergée.
+
+Vie privée : la carte est fabriquée dans le navigateur. Le nom, le numéro, le logo et la photo saisis dans l'application ne sont pas envoyés à un serveur. Un lien pré-rempli, lui, contient dans son adresse ce qu'on y a mis.
+
+Vendeur : Digidatale, SAS, 97432 Saint-Pierre, La Réunion, France. SIREN 928 068 360. Le code de l'outil est public, sous licence MIT.
+
+## Pages
+
+- [Accueil](https://www.cartedepoche.fr/): présentation, fonctions, prix et questions fréquentes
+- [Créer ma carte](https://www.cartedepoche.fr/app): l'application, utilisable sans compte
+- [Conditions générales de vente](https://www.cartedepoche.fr/cgv): ce qui est vendu, accès de 24 h, rétractation
+- [Mentions légales](https://www.cartedepoche.fr/mentions-legales): éditeur, hébergeur, données personnelles
+- [Charte IA](https://www.cartedepoche.fr/charte-ia): ce que l'intelligence artificielle fait et ne fait pas sur ce site
+
+## Code source
+
+- [Dépôt GitHub](https://github.com/greggstyle/carte-de-poche): code de l'outil, licence MIT
