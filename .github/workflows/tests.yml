@@ -1,0 +1,28 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hors-ligne:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tests du dépôt (sans réseau)
+        run: node --test test/*.test.js
+
+  en-ligne:
+    if: github.repository == 'greggstyle/carte-de-poche' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Le site en ligne dit la même chose que le dépôt
+        run: SEO_LIVE=1 node --test test/seo-live.test.js
