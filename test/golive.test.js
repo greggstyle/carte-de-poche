@@ -42,3 +42,15 @@ test('CONTRIBUTING.md et CODEOWNERS protègent l\u2019app et le paiement', () =>
   }
   assert.ok(!/(sk|rk|whsec)_(live|test)_[A-Za-z0-9]{8,}/.test(guide + owners), 'aucune clé dans ces fichiers');
 });
+
+test('CGV : prix en vigueur 4,99 €, plus de prix de lancement, date affichée = CGV_VERSION', () => {
+  const cgv = fs.readFileSync(path.join(__dirname, '..', 'cgv.html'), 'utf8');
+  const { CGV_VERSION } = require('../lib/paywall');
+  assert.ok(!/1,99/.test(cgv), 'les CGV citent encore 1,99 €');
+  assert.ok(!/lancement/i.test(cgv), 'les CGV parlent encore du lancement');
+  assert.match(cgv, /<strong>4,99\s?€<\/strong>/);
+  const mois = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const [y, m, d] = CGV_VERSION.split('-').map(Number);
+  const attendu = 'Version du ' + (d === 1 ? '1er' : d) + ' ' + mois[m - 1] + ' ' + y;
+  assert.ok(cgv.includes(attendu), 'cgv.html doit afficher « ' + attendu + ' » (CGV_VERSION = ' + CGV_VERSION + ')');
+});
