@@ -459,6 +459,16 @@ function applyParams(){
   var pa=sp.get('paper'); if(pa && (pa in PAPERS)){ state.paper=pa; touched=true; }
   if(sp.has('a4')){ state.a4 = sp.get('a4')==='1'; touched=true; }
   var l=sp.get('lang'); if(l==='fr'||l==='en'){ lang=l; touched=true; }
+  /* essai de la page d'accueil : le nom et le numéro tapés là-bas arrivent par le navigateur (sessionStorage), jamais par l'adresse */
+  try{
+    var es=JSON.parse(sessionStorage.getItem('carte-de-poche/essai')||'null'); sessionStorage.removeItem('carte-de-poche/essai');
+    if(es && !anyField && typeof es.name==='string' && es.name.trim()){
+      URL_FIELDS.forEach(function(k){ state.fields[k]=''; });
+      state.fields.name=es.name.slice(0,500);
+      if(typeof es.phone==='string') state.fields.phone=es.phone.slice(0,500);
+      touched=true;
+    }
+  }catch(e){}
   return touched;
 }
 function buildShareUrl(){

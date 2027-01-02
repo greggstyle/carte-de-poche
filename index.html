@@ -104,7 +104,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/landing.css?v=6">
+<link rel="stylesheet" href="/landing.css?v=7">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -142,6 +142,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="phone">
         <video src="/media/motion.mp4" poster="/media/poster.jpg" muted loop playsinline preload="none" aria-label="Démonstration animée de la carte de poche"></video>
       </div>
+    </div>
+  </section>
+
+  <section class="essai" id="essai">
+    <div class="essai-text">
+      <h2>Essaie, là, tout de suite</h2>
+      <p class="essai-lead">Tape ton nom. Le QR code se dessine pendant que tu écris. Prends un autre téléphone, vise l’écran : ta fiche contact s’ouvre.</p>
+      <form class="essai-form" id="essai-form" action="/app">
+        <label for="essai-name">Ton nom</label>
+        <input id="essai-name" type="text" autocomplete="name" maxlength="80" placeholder="Camille Martin">
+        <label for="essai-phone">Ton numéro <span>(si tu veux)</span></label>
+        <input id="essai-phone" type="tel" autocomplete="tel" maxlength="30" placeholder="06 12 34 56 78">
+        <button class="btn" type="submit" data-cta="essai">Je continue avec cette carte</button>
+        <p class="essai-note">Ce que tu tapes reste dans ton navigateur. Rien n’est envoyé.</p>
+      </form>
+    </div>
+    <div class="essai-card" aria-live="polite">
+      <div class="essai-qr" id="essai-qr" role="img" aria-label="QR code de la carte d’essai"></div>
+      <p class="essai-who" id="essai-who">Camille Martin</p>
+      <p class="essai-tel" id="essai-tel">Ton numéro ici</p>
+      <p class="essai-hint" id="essai-hint">Carte d’exemple : écris ton nom pour la tienne.</p>
     </div>
   </section>
 
@@ -203,6 +224,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <details><summary>Où vont mes données ?</summary><p>Nulle part. La carte est dessinée par ton navigateur, et mémorisée dans ton navigateur. Le paiement passe par Stripe : on ne voit jamais ton numéro de carte bancaire. On compte juste les visites, anonymement, et Google Analytics seulement si tu acceptes la bannière.</p></details>
     <details><summary>Ça marche sur Android ?</summary><p>Oui, sur tout ce qui a un navigateur et un appareil photo. Modèles Pixel et Galaxy, et « Mon écran » pour le reste.</p></details>
     <details><summary>Je peux l’imprimer ?</summary><p>Oui, le PDF a été validé par un vrai imprimeur : 300 dpi, fond perdu, traits de coupe, recto-verso possible.</p></details>
+    <details><summary>Il faut une application pour scanner ?</summary><p>Non. L’appareil photo d’un iPhone ou d’un Android récent lit le QR code tout seul et propose d’ajouter le contact.</p></details>
+    <details><summary>Le QR code peut expirer ?</summary><p>Non. Tes coordonnées sont écrites dans le QR code lui-même : il ne passe par aucun serveur, donc rien ne peut être coupé. Il marche même sans réseau.</p></details>
+    <details><summary>Et si je change de numéro ?</summary><p>Le QR code ne se modifie pas après coup, puisque tout est écrit dedans. Tu refais ta carte avec le nouveau numéro. C’est le prix à payer pour un QR code qui ne dépend de personne. Le détail est dans <a href="/qr-code-carte-de-visite">le guide du QR code sur une carte de visite</a>.</p></details>
     <details><summary>Je peux la modifier, l’héberger moi-même ?</summary><p>Oui. C’est un site statique sans dépendance : tu forkes le dépôt GitHub, tu cliques « deploy », c’est en ligne.</p></details>
   </section>
 
@@ -216,7 +240,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </main>
 
 <footer class="foot">
-  <p>Fait à la Réunion, avec soin, par <a href="https://www.linkedin.com/in/greghanffou" rel="noopener">Greg HANFFOU</a> (Digidatale). Code libre sur <a href="https://github.com/greggstyle/carte-de-poche" rel="noopener">GitHub</a>. <a href="/mentions-legales">Mentions légales</a> · <a href="/cgv">CGV</a> · <a href="/charte-ia">Charte IA</a> · <button type="button" class="linklike" id="consent-open">Cookies</button></p>
+  <p>Fait à la Réunion, avec soin, par <a href="https://www.linkedin.com/in/greghanffou" rel="noopener">Greg HANFFOU</a> (Digidatale). Code libre sur <a href="https://github.com/greggstyle/carte-de-poche" rel="noopener">GitHub</a>. <a href="/qr-code-carte-de-visite">Guide du QR code</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="/cgv">CGV</a> · <a href="/charte-ia">Charte IA</a> · <button type="button" class="linklike" id="consent-open">Cookies</button></p>
   <p>Carte de poche est édité par <a href="https://digidatale.com" rel="noopener">Digidatale</a>, SAS, 97432 Saint-Pierre, La Réunion, France. SIREN 928 068 360.</p>
   <p class="quote">« La simplicité est la sophistication suprême. » Léonard de Vinci</p>
 </footer>
@@ -292,6 +316,47 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if(document.readyState==='complete') go(); else window.addEventListener('load', go);
   }
 })();
+</script>
+<script src="/vendor/qrcode.js" defer></script>
+<script>
+/* essai en direct : le QR code contient une vraie fiche contact, fabriquée ici, dans le navigateur */
+document.addEventListener('DOMContentLoaded', function(){
+  var form=document.getElementById('essai-form'); if(!form) return;
+  var nameEl=document.getElementById('essai-name'), telEl=document.getElementById('essai-phone');
+  var box=document.getElementById('essai-qr'), who=document.getElementById('essai-who'), tel=document.getElementById('essai-tel'), hint=document.getElementById('essai-hint');
+  function esc(v){ return String(v||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,'); }
+  function vcard(name, phone){
+    var parts=name.split(/\s+/), last=parts.length>1?parts[parts.length-1]:parts[0], first=parts.length>1?parts.slice(0,-1).join(' '):'';
+    var L=['BEGIN:VCARD','VERSION:3.0','N:'+esc(last)+';'+esc(first)+';;;','FN:'+esc(name)];
+    if(phone) L.push('TEL;TYPE=CELL,VOICE:'+esc(phone));
+    L.push('END:VCARD'); return L.join('\r\n');
+  }
+  function draw(){
+    var name=nameEl.value.trim().replace(/\s+/g,' '), phone=telEl.value.trim(), mine=!!name;
+    who.textContent = mine ? name : 'Camille Martin';
+    tel.textContent = phone || (mine ? '' : 'Ton numéro ici');
+    hint.textContent = mine ? 'C’est ta carte. Scanne-la avec un autre téléphone.' : 'Carte d’exemple : écris ton nom pour la tienne.';
+    if(typeof qrcode!=='function') return;
+    try{
+      qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+      var q=qrcode(0,'M'); q.addData(vcard(mine?name:'Camille Martin', mine?phone:''),'Byte'); q.make();
+      var n=q.getModuleCount(), d='';
+      for(var r=0;r<n;r++) for(var c=0;c<n;c++) if(q.isDark(r,c)) d+='M'+(c+4)+' '+(r+4)+'h1v1h-1z';
+      box.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(n+8)+' '+(n+8)+'" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path fill="#111" d="'+d+'"/></svg>';
+    }catch(e){}
+  }
+  var said=false;
+  function typed(){ draw(); if(!said && nameEl.value.trim()){ said=true; try{ window.va('event',{name:'essai'}); }catch(e){} try{ dataLayer.push({event:'essai'}); }catch(e){} } }
+  nameEl.addEventListener('input', typed); telEl.addEventListener('input', typed);
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    try{ sessionStorage.setItem('carte-de-poche/essai', JSON.stringify({name:nameEl.value.trim(), phone:telEl.value.trim()})); }catch(e){}
+    try{ window.va('event', {name:'cta', data:{where:'essai'}}); }catch(e){}
+    try{ dataLayer.push({event:'cta', where:'essai'}); }catch(e){}
+    location.href='/app';
+  });
+  draw();
+});
 </script>
 </body>
 </html>

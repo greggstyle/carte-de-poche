@@ -31,6 +31,7 @@ Vendeur : Digidatale, SAS, 97432 Saint-Pierre, La Réunion, France. SIREN 928 06
 
 - [Accueil](https://www.cartedepoche.fr/): présentation, fonctions, prix et questions fréquentes
 - [Créer ma carte](https://www.cartedepoche.fr/app): l'application, utilisable sans compte
+- [Guide du QR code sur une carte de visite](https://www.cartedepoche.fr/qr-code-carte-de-visite): fiche contact (vCard), lien ou NFC, ce que chacun fait au scan, et comment imprimer un QR code lisible
 - [Conditions générales de vente](https://www.cartedepoche.fr/cgv): ce qui est vendu, accès de 24 h, rétractation
 - [Mentions légales](https://www.cartedepoche.fr/mentions-legales): éditeur, hébergeur, données personnelles
 - [Charte IA](https://www.cartedepoche.fr/charte-ia): ce que l'intelligence artificielle fait et ne fait pas sur ce site
